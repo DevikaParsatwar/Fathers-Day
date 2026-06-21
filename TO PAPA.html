@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Father's Day</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap');
+
+    :root{
+      --ink:#3b1f2a;
+      --muted:#7a5562;
+      --rose:#e85d75;
+      --rose2:#ff9fb2;
+      --card:rgba(255,255,255,.78);
+      --line:rgba(232,93,117,.14);
+      --shadow:0 18px 50px rgba(232,93,117,.14);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Manrope',sans-serif;
+      color:var(--ink);
+      min-height:100vh;
+      overflow-x:hidden;
+      background:url('C:\Users\Cherry\OneDrive\Desktop\papa\mem11.jpeg') center/cover no-repeat fixed;
+    }
+
+    .wrap{
+      width:min(1180px, calc(100% - 28px));
+      margin:0 auto;
+      position:relative;
+      z-index:1;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:34px 0 46px;
+    }
+
+    .hero-card{
+      width:100%;
+      display:grid;
+      grid-template-columns:1.03fr .97fr;
+      gap:22px;
+      align-items:center;
+    }
+
+    .panel{
+      background:var(--card);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(14px);
+      border-radius:28px;
+    }
+
+    .left{padding:34px}
+    .right{padding:14px}
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 16px;
+      border-radius:999px;
+      background:rgba(255,255,255,.7);
+      border:1px solid var(--line);
+      color:var(--muted);
+      font-size:.96rem;
+    }
+    .badge span{color:var(--rose);font-weight:800}
+
+    h1{
+      margin:18px 0 12px;
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(3.5rem, 8vw, 7rem);
+      line-height:.84;
+      letter-spacing:-.04em;
+      color:#5a2535;
+    }
+
+    .lead{
+      margin:0;
+      font-size:1.02rem;
+      line-height:1.9;
+      color:var(--muted);
+      max-width:58ch;
+    }
+
+    .name{
+      display:inline-flex;
+      margin:18px 0 22px;
+      padding:12px 16px;
+      border-radius:16px;
+      background:rgba(255,255,255,.72);
+      border:1px solid var(--line);
+      color:var(--ink);
+    }
+    .name strong{color:var(--rose)}
+
+    .btn-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:16px;
+    }
+
+    .btn,.music-btn{
+      border:none;
+      cursor:pointer;
+      font:inherit;
+      font-weight:800;
+      text-decoration:none;
+      transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+
+    .btn{
+      padding:14px 20px;
+      border-radius:14px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .btn:hover,.music-btn:hover{transform:translateY(-3px)}
+
+    .btn-primary{
+      background:linear-gradient(135deg, var(--rose), var(--rose2));
+      color:#fff;
+      box-shadow:0 12px 28px rgba(232,93,117,.22);
+    }
+
+    .btn-secondary,.music-btn{
+      background:rgba(255,255,255,.78);
+      color:var(--ink);
+      border:1px solid var(--line);
+      backdrop-filter:blur(12px);
+    }
+
+    .typewriter{
+      min-height:54px;
+      margin-top:18px;
+      color:var(--ink);
+      font-size:1.04rem;
+    }
+
+    .hero-image{
+      position:relative;
+      min-height:620px;
+      border-radius:24px;
+      overflow:hidden;
+    }
+
+    .slide{
+      position:absolute;
+      inset:0;
+      opacity:0;
+      transform:scale(1.04);
+      transition:opacity 1s ease, transform 1.3s ease;
+    }
+    .slide.active{opacity:1;transform:scale(1)}
+
+    .slide img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .overlay{
+      position:absolute;
+      inset:0;
+      z-index:2;
+      background:linear-gradient(180deg, transparent 20%, rgba(0,0,0,.45));
+    }
+
+    .caption{
+      position:absolute;
+      left:18px;
+      right:18px;
+      bottom:18px;
+      z-index:3;
+      padding:18px;
+      border-radius:18px;
+      background:rgba(255,245,247,.85);
+      border:1px solid rgba(232,93,117,.10);
+      backdrop-filter:blur(12px);
+    }
+
+    .caption h2{
+      margin:0 0 6px;
+      font-size:1.14rem;
+      color:var(--ink);
+    }
+    .caption p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.6;
+    }
+
+    .dots{
+      position:absolute;
+      left:50%;
+      bottom:90px;
+      transform:translateX(-50%);
+      display:flex;
+      gap:8px;
+      z-index:3;
+    }
+    .dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:rgba(255,255,255,.55);
+      cursor:pointer;
+      transition:transform .25s ease, background .25s ease;
+    }
+    .dot.active{background:var(--rose)}
+    .dot:hover{transform:scale(1.2)}
+
+    .section{padding:18px 0 80px}
+    .title{margin-bottom:18px}
+    .title h2{
+      margin:0 0 8px;
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2.1rem, 3vw, 3.2rem);
+    }
+    .title p{margin:0;color:var(--muted)}
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+      gap:20px;
+    }
+
+    .card{
+      overflow:hidden;
+      border-radius:22px;
+      background:rgba(255,255,255,.8);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+    }
+
+    .card-img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      display:block;
+    }
+
+    .card-body{padding:18px}
+    .card-body h3{margin:0 0 8px;font-size:1.1rem}
+    .card-body p{margin:0;color:var(--muted);line-height:1.65}
+
+    .message{
+      margin-top:24px;
+      padding:28px;
+      border-radius:24px;
+      background:rgba(255,255,255,.8);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      text-align:center;
+    }
+
+    footer{
+      text-align:center;
+      padding:24px 16px 34px;
+      color:var(--muted);
+    }
+
+    .music-btn{
+      position:fixed;
+      top:18px;
+      right:18px;
+      z-index:30;
+      padding:12px 16px;
+      border-radius:999px;
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:20px;
+      transform:translateX(-50%);
+      background:rgba(59,31,42,.92);
+      color:#fff;
+      padding:12px 16px;
+      border-radius:999px;
+      font-size:.95rem;
+      display:none;
+      z-index:40;
+    }
+
+    @media (max-width: 900px){
+      .hero-card{grid-template-columns:1fr}
+      .hero-image{min-height:440px}
+    }
+  </style>
+</head>
+<body>
+  <button class="music-btn" onclick="toggleMusic()">🎵 Music</button>
+  <div class="toast" id="toast">Replace your-music.mp3 with your audio file name</div>
+
+  <section class="hero">
+    <div class="wrap hero-card">
+      <div class="panel left">
+        <div class="badge">❤️ <span>To the best PAPA</span> ❤️</div>
+        <h1>Happy<br>Father’s Day</h1>
+        <div class="name">For <strong id="dadName">Forever my papa.</strong></div>
+        <p class="lead">
+          To the man who always said 'yes' when Mom said 'no', who taught me how to ride a cycle, and who has been my rock through every storm.
+          Ghar ke head chef (sirf Sunday ko) aur life ke best advisor ko Happy Father's Day!
+        </p>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#memories">View Memories</a>
+          <a class="btn btn-secondary" href="#message">Love Note</a>
+        </div>
+
+        <div class="typewriter" id="typewriter"></div>
+      </div>
+
+      <div class="panel right">
+        <div class="hero-image">
+          <div class="slide active">
+            <img src="C:\Users\Cherry\OneDrive\Desktop\papa\mem12.jpeg" alt="Father and child">
+          </div>
+          <div class="slide">
+            <img src="C:\Users\Cherry\OneDrive\Desktop\papa\mem10.jpeg" alt="Family memory">
+          </div>
+          <div class="slide">
+            <img src="C:\Users\Cherry\OneDrive\Desktop\papa\mem7.jpeg" alt="Father memory">
+          </div>
+          <div class="overlay"></div>
+          <div class="dots" id="dots"></div>
+          <div class="caption">
+            <h2>Forever in my heart
+            </h2>
+            <p>You are my strength, my love, and my greatest blessing.Thank you for working so hard for us.YOU are the one who clocks in endless hours out there in Mumbai, just so we can smile over here</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="memories">
+    <div class="title">
+      <h2>Memory Wall</h2>
+      <p>To the world, you are a father. To our family, you are the entire world.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <img class="card-img" src="C:\Users\Cherry\OneDrive\Desktop\papa\mem5.jpeg" alt="Memory 1">
+        <div class="card-body">
+          <h3>My Guide</h3>
+          <p>Every lesson, every smile, every memory.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img class="card-img" src="C:\Users\Cherry\OneDrive\Desktop\papa\mem1.jpeg" alt="Memory 2">
+        <div class="card-body">
+          <h3>My Support</h3>
+          <p>Always standing beside me with strength.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img class="card-img" src="C:\Users\Cherry\OneDrive\Desktop\papa\mem3.jpeg" alt="Memory 3">
+        <div class="card-body">
+          <h3>My Friend</h3>
+          <p>For the laughter and unforgettable moments.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img class="card-img" src="C:\Users\Cherry\OneDrive\Desktop\papa\mem2.jpeg" alt="Memory 4">
+        <div class="card-body">
+          <h3>My Hero</h3>
+          <p>Thank you for everything you do with love.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="message" id="message">
+      <h3>Dear Dad</h3>
+      <p>
+        Ghar se door rehna aasan nahi hota, par aap humari khushiyo ke liye ye roz karte hain. Thank you, Papa!
+        Thank you for your endless love, patience, and sacrifices.
+        You make life brighter and better in every way. Happy Father’s Day!
+      </p>
+    </div>
+  </section>
+
+  <footer>Made with ❤️ for Dad</footer>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="pitah-se-hai-naam-teramp3_ClCVT6qO.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('dots');
+    let currentSlide = 0;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.addEventListener('click', () => showSlide(i));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.dot');
+
+    function showSlide(index) {
+      slides[currentSlide].classList.remove('active');
+      dots[currentSlide].classList.remove('active');
+      currentSlide = index;
+      slides[currentSlide].classList.add('active');
+      dots[currentSlide].classList.add('active');
+    }
+
+    setInterval(() => showSlide((currentSlide + 1) % slides.length), 3500);
+
+    const text = "A heartfelt tribute full of love, memories, and gratitude.";
+    let i = 0;
+    function typeWriter() {
+      const target = document.getElementById('typewriter');
+      if (i < text.length) {
+        target.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 42);
+      }
+    }
+    typeWriter();
+
+    function toggleMusic() {
+      const music = document.getElementById('bgMusic');
+      const toast = document.getElementById('toast');
+
+      if (music.paused) {
+        music.play().catch(() => {
+          toast.style.display = 'block';
+          setTimeout(() => toast.style.display = 'none', 2500);
+        });
+      } else {
+        music.pause();
+      }
+    }
+  </script>
+</body>
+</html>
